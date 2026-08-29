@@ -1,0 +1,945 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DeepCast - เว็บแนะนำพอดแคสต์สุดโปรด</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0d0e12;
+            --card-bg: #161722;
+            --card-hover: #1e2030;
+            --accent-color: #ff3366;
+            --accent-gradient: linear-gradient(135deg, #ff3366 0%, #ff6b35 100%);
+            --text-primary: #ffffff;
+            --text-secondary: #9ea0b6;
+            --tag-bg: rgba(255, 51, 102, 0.12);
+            --border-color: #232536;
+            --radius-lg: 16px;
+            --radius-md: 12px;
+            --radius-sm: 8px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Prompt', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .container {
+            max-width: 1240px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Header Navigation */
+        header {
+            background-color: rgba(13, 14, 18, 0.85);
+            backdrop-filter: blur(12px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid var(--border-color);
+            padding: 16px 0;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .logo span {
+            color: var(--accent-color);
+        }
+
+        .logo-icon {
+            background: var(--accent-gradient);
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 15px rgba(255, 51, 102, 0.35);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 28px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: color 0.2s ease;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--text-primary);
+        }
+
+        .search-box {
+            position: relative;
+            min-width: 240px;
+        }
+
+        .search-box input {
+            width: 100%;
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            padding: 10px 16px 10px 40px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-family: inherit;
+            outline: none;
+            transition: border-color 0.2s ease;
+        }
+
+        .search-box input:focus {
+            border-color: var(--accent-color);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            margin: 36px 0 48px 0;
+        }
+
+        .hero-card {
+            background: linear-gradient(145deg, #181a28 0%, #12131c 100%);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 44px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background-color: var(--tag-bg);
+            color: var(--accent-color);
+            border: 1px solid rgba(255, 51, 102, 0.25);
+            font-size: 0.85rem;
+            font-weight: 600;
+            padding: 6px 14px;
+            border-radius: 20px;
+            margin-bottom: 18px;
+        }
+
+        .hero-title {
+            font-size: 2.1rem;
+            font-weight: 700;
+            line-height: 1.35;
+            margin-bottom: 16px;
+            background: linear-gradient(to right, #ffffff, #cfd1e0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-description {
+            color: var(--text-secondary);
+            font-size: 1rem;
+            max-width: 880px;
+            line-height: 1.8;
+            margin-bottom: 32px;
+        }
+
+        .hero-features {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .feature-item {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: var(--radius-md);
+            padding: 20px;
+            transition: transform 0.2s ease, border-color 0.2s ease;
+        }
+
+        .feature-item:hover {
+            transform: translateY(-2px);
+            border-color: rgba(255, 51, 102, 0.3);
+        }
+
+        .feature-icon {
+            font-size: 1.6rem;
+            margin-bottom: 8px;
+        }
+
+        .feature-title {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 4px;
+        }
+
+        .feature-desc {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+
+        /* Filter Controls */
+        .filter-section {
+            margin-bottom: 28px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .section-title {
+            font-size: 1.35rem;
+            font-weight: 600;
+        }
+
+        .filter-tabs {
+            display: flex;
+            gap: 10px;
+        }
+
+        .tab-btn {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            color: var(--text-secondary);
+            padding: 8px 18px;
+            border-radius: 20px;
+            font-family: inherit;
+            font-size: 0.88rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .tab-btn.active, .tab-btn:hover {
+            background-color: var(--accent-color);
+            border-color: var(--accent-color);
+            color: white;
+        }
+
+        /* Podcast Grid */
+        .podcast-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            margin-bottom: 60px;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            cursor: pointer;
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(255, 51, 102, 0.4);
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+        }
+
+        .card-thumb {
+            position: relative;
+            width: 100%;
+            padding-top: 56.25%;
+            background-color: #1e2030;
+            overflow: hidden;
+        }
+
+        .card-thumb img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+
+        .card:hover .card-thumb img {
+            transform: scale(1.04);
+        }
+
+        .duration-tag {
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            background-color: rgba(0, 0, 0, 0.8);
+            color: #fff;
+            font-size: 0.75rem;
+            font-weight: 500;
+            padding: 3px 8px;
+            border-radius: 4px;
+        }
+
+        .card-content {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .card-meta {
+            margin-bottom: 10px;
+        }
+
+        .card-category {
+            color: var(--accent-color);
+            font-size: 0.75rem;
+            font-weight: 600;
+            background-color: var(--tag-bg);
+            padding: 4px 10px;
+            border-radius: 6px;
+            display: inline-block;
+        }
+
+        .card-title {
+            font-size: 1rem;
+            font-weight: 600;
+            line-height: 1.4;
+            margin-bottom: 8px;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .card-channel {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            margin-bottom: 16px;
+        }
+
+        .card-footer {
+            margin-top: auto;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            padding-top: 14px;
+        }
+
+        .btn-card-listen {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            width: 100%;
+            background-color: rgba(255, 255, 255, 0.04);
+            color: var(--text-primary);
+            padding: 9px;
+            border-radius: var(--radius-sm);
+            font-size: 0.85rem;
+            font-weight: 500;
+            transition: all 0.2s ease;
+        }
+
+        .card:hover .btn-card-listen {
+            background-color: var(--accent-color);
+            color: white;
+        }
+
+        /* Modal Overlay */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(8px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            z-index: 1000;
+            padding: 20px;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-content {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            width: 100%;
+            max-width: 640px;
+            max-height: 85vh;
+            overflow-y: auto;
+            padding: 32px;
+            position: relative;
+            transform: translateY(20px);
+            transition: all 0.3s ease;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        .modal-overlay.active .modal-content {
+            transform: translateY(0);
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 18px;
+            right: 22px;
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            font-size: 1.8rem;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+
+        .close-btn:hover {
+            color: var(--accent-color);
+        }
+
+        .modal-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 6px;
+            padding-right: 30px;
+            line-height: 1.4;
+        }
+
+        .modal-channel {
+            font-size: 0.9rem;
+            color: var(--accent-color);
+            margin-bottom: 18px;
+            font-weight: 500;
+        }
+
+        .modal-description-box {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px dashed var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 20px;
+            margin: 16px 0 24px 0;
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.7;
+            white-space: pre-line;
+        }
+
+        .btn-modal-youtube {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
+            background: var(--accent-gradient);
+            color: white;
+            padding: 12px;
+            border-radius: var(--radius-md);
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: opacity 0.2s ease;
+        }
+
+        .btn-modal-youtube:hover {
+            opacity: 0.9;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #08090c;
+            border-top: 1px solid var(--border-color);
+            padding: 40px 0;
+            color: var(--text-secondary);
+            font-size: 0.88rem;
+            text-align: center;
+        }
+
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .footer-disclaimer {
+            max-width: 620px;
+            font-size: 0.8rem;
+            color: #555770;
+        }
+
+        /* Responsive Design Rules */
+        @media (max-width: 1024px) {
+            .podcast-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .hero-features {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero-features {
+                grid-template-columns: 1fr;
+            }
+            .hero-card {
+                padding: 28px 20px;
+            }
+            .hero-title {
+                font-size: 1.6rem;
+            }
+            .filter-section {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .header-content {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .nav-links {
+                justify-content: center;
+            }
+            .podcast-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header>
+        <div class="container header-content">
+         <a href="#" class="logo">
+    <!-- ปรับ src เป็นที่อยู่ไฟล์รูปภาพของคุณ และปรับ height เพื่อกำหนดขนาด -->
+    <img src="whale1.png" alt="DeepCast Logo" style="height: 60px; width: auto; display: block;">
+</a>
+                <div>𝔇𝔢𝔢𝔭<span>𝔠𝔞𝔰𝔱</span></div>
+            </a>
+            
+            <ul class="nav-links">
+                <li><a href="#" class="active">หน้าแรก</a></li>
+                <li><a href="#">เกี่ยวกับฉัน</a></li>
+            </ul>
+
+            <div class="search-box">
+                <span class="search-icon">🔍</span>
+                <input type="text" id="searchInput" placeholder="ค้นหาพอดแคสต์ที่สนใจ...">
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <div class="hero-card">
+                <span class="hero-badge">✨ ยินดีต้อนรับสู่ 𝔇𝔢𝔢𝔭𝔠𝔞𝔰𝔱</span>
+                <h1 class="hero-title">พื้นที่รวบรวมพอดแคสต์ที่ผมชื่นชอบเป็นการส่วนตัวเกี่ยวกับการเงิน การลงทุน และพัฒนาตัวเอง</h1>
+                <p class="hero-description">
+                    ในยุคที่มีเนื้อหามากมายนับไม่ถ้วนบนโลกออนไลน์ การค้นหาพอดแคสต์ดีๆ ที่ช่วยสร้างแรงบันดาลใจและให้ประโยชน์ได้จริงอาจใช้เวลา... 
+                    <strong>𝔇𝔢𝔢𝔭𝔠𝔞𝔰𝔱</strong> เกิดขึ้นจากความตั้งใจที่จะคัดสรรและคัดกรองเฉพาะพอดแคสต์ตอนที่ผมชื่นชอบเป็นการส่วนตัวเกี่ยวกับการเงิน การลงทุน และพัฒนาตัวเอง พร้อมสรุปข้อคิดสั้นๆ จากมุมมองของผู้ฟังจริง เพื่อให้ทุกคนได้ค้นพบแรงบันดาลใจใหม่ๆ ได้ง่ายขึ้น
+                </p>
+
+                <div class="hero-features">
+                    <div class="feature-item">
+                        <div class="feature-icon">🎯</div>
+                        <div class="feature-title">คัดสรรคุณภาพ</div>
+                        <div class="feature-desc">กลั่นกรองเฉพาะตอนที่มีเนื้อหาที่น่าสนใจทางด้านการเงินละพัฒนาตัวเองสำหรับผม ฟังแล้วได้ประโยชน์จริง</div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">💡</div>
+                        <div class="feature-title">สรุปมุมมองความคิด</div>
+                        <div class="feature-desc">มีโน้ตสั้นๆ สรุปประเด็นสำคัญจากคลิปวีดิโอ  เลือกรับชมได้ง่ายขึ้น</div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">🌱</div>
+                        <div class="feature-title">เติบโตไปด้วยกัน</div>
+                        <div class="feature-desc">ส่งต่อแรงบันดาลใจเพื่อการพัฒนาตนเองทั้งด้านชีวิต การทำงาน และธุรกิจ</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Filter Controls -->
+        <section class="filter-section">
+            <h2 class="section-title">พอดแคสต์แนะนำทั้งหมด</h2>
+            <div class="filter-tabs">
+                <button class="tab-btn active" data-category="all">ทั้งหมด</button>
+                <button class="tab-btn" data-category="พัฒนาตัวเอง">🧠 พัฒนาตัวเอง</button>
+                <button class="tab-btn" data-category="ธุรกิจ & การเงิน">💼 ธุรกิจ & การเงิน</button>
+            </div>
+        </section>
+
+        <!-- Podcast Grid (9 Cards) -->
+        <div class="podcast-grid" id="podcastGrid">
+
+            <!-- Card 1 -->
+            <div class="card" 
+                 data-category="ธุรกิจ & การเงิน"
+                 data-title="'เปา iHAVECPU' ถ้าทำแล้วกลัวล้ม ไม่ต้องทำหรอก อยู่เฉย ๆ | Podcast with CK Ep.41"
+                 data-channel="CK Cheong"
+                 data-url="https://www.youtube.com/watch?v=i0MOtx8oWOs"
+                 data-description="Podcast with CK Ep.41 และแขกรับเชิญคือ คุณพีรดนย์ เหมยากร หรือ พี่เปา I have cpu ไอดอลที่ผมชื่นชอบ เป็นเรื่องราวของพี่เปา CEO I have cpu จุดเริ่มต้นในการทำธุรกิจขายคอมพิวเตอร์มือสอง การต้องรับช่วงต่อธุรกิจข้าวสารของตระกูลที่สุดท้ายรีโนเวทเป็นบริษัท I have cpu สู่บริษัทคอมพิวเตอร์ที่ดังและเป็นกระแสที่สุดในประเทศไทย พี่เปาเป็นไอดอลของผมที่ให้ข้อคิดได้หลายๆอย่าง การตั้งใจในการทำอะไรสักอย่าง การกล้าที่จะเสี่ยง การวางแผนชีวิต">
+                <div class="card-thumb">
+                    <img src="https://img.youtube.com/vi/i0MOtx8oWOs/maxresdefault.jpg" alt="Thumbnail">
+                    <span class="duration-tag">2:24:18</span>
+                </div>
+                <div class="card-content">
+                    <div class="card-meta">
+                        <span class="card-category">💼 ธุรกิจ & การเงิน</span>
+                    </div>
+                    <h3 class="card-title">'เปา iHAVECPU' ถ้าทำแล้วกลัวล้ม ไม่ต้องทำหรอก อยู่เฉย ๆ | Podcast with CK Ep.41</h3>
+                    <div class="card-channel">CK Cheong</div>
+                    <div class="card-footer">
+                        <div class="btn-card-listen">🔍 รายละเอียด / คำอธิบายคลิป</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="card"
+                 data-category="พัฒนาตัวเอง"
+                 data-title="How to Build Immense Inner Strength | David Goggins"
+                 data-channel="Andrew Huberman"
+                 data-url="https://youtu.be/nDLb8_wgX50?si=uUb8GVtJo-5gXQGk"
+                 data-description="Andrew Huberman Podcast เกี่ยวกับชีวประวัติของ David Goggins เป็นชาวอเมริกัน ได้รับการขนานนามว่าเป็นหนึ่งในมนุษย์ที่มีจิตใจและวินัยแกร่งที่สุดในโลก อดีตเคยมีน้ำหนักตัวมากถึง 136 กิโลกรัม ทำงานพ่นยากำจัดแมลงและหนู ก่อนจะพลิกชีวิตก้าวขึ้นมาเป็นอดีตหน่วยรบพิเศษ Navy SEAL David Goggins คือชายที่ผมนำเขามาเป็นแบบอย่างในการพัฒนาตัวเอง ออกกำลังกาย เขาคือเครื่องพิสูจน์ที่ว่าหากมีเป้าหมายอะไรสักอย่างและต้องทำมันให้สำเร็จให้ได้แม้ว่าจะต้องเจ็บปวดแค่ไหน">
+                <div class="card-thumb">
+                    <img src="https://img.youtube.com/vi/nDLb8_wgX50/maxresdefault.jpg" alt="Thumbnail">
+                    <span class="duration-tag">32:45</span>
+                </div>
+                <div class="card-content">
+                    <div class="card-meta">
+                        <span class="card-category">🧠 พัฒนาตัวเอง</span>
+                    </div>
+                    <h3 class="card-title">How to Build Immense Inner Strength | David Goggins</h3>
+                    <div class="card-channel">Andrew Huberman</div>
+                    <div class="card-footer">
+                        <div class="btn-card-listen">🔍 รายละเอียด / คำอธิบายคลิป</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="card"
+                 data-category="พัฒนาตัวเอง"
+                 data-title="ธนาธร จึงรุ่งเรืองกิจ เขาไม่ได้กลัวผม เขากลัวพวกคุณ | Podcast with CK Ep.47"
+                 data-channel="CK Cheong"
+                 data-url="https://youtu.be/v6SkiFce8jk?si=O97we9NYyHKPVMAu"
+                 data-description="Podcast with CK Ep.47 ธนาธร จึงรุ่งเรืองกิจ เป็นเรื่องราวของคุณธนาธร จึงรุ่งเรืองกิจ ผู้ที่มีความสำคัญในการขับเคลื่อนการเมืองในยุคใหม่ ผู้สร้างแรงกระตุ้นการเมืองไทย อดีตหัวหน้าพรรคอนาคตใหม่ที่ต้องการเปลี่ยนแปลงการเมืองไทยไปในทิศทางที่ดีกว่านี้ เขาทำให้ผมคิดว่ายังมีคนที่ต้องการเปลี่ยนแปลงการเมืองไทยที่ไม่หวังผลประโยชน์">
+                <div class="card-thumb">
+                    <img src="https://img.youtube.com/vi/v6SkiFce8jk/maxresdefault.jpg" alt="Thumbnail">
+                    <span class="duration-tag">58:20</span>
+                </div>
+                <div class="card-content">
+                    <div class="card-meta">
+                        <span class="card-category">🧠 พัฒนาตัวเอง</span>
+                    </div>
+                    <h3 class="card-title">ธนาธร จึงรุ่งเรืองกิจ "เขาไม่ได้กลัวผม เขากลัวพวกคุณ" | Podcast with CK Ep.47</h3>
+                    <div class="card-channel">CK Cheong</div>
+                    <div class="card-footer">
+                        <div class="btn-card-listen">🔍 รายละเอียด / คำอธิบายคลิป</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 4 -->
+            <div class="card"
+                 data-category="ธุรกิจ & การเงิน"
+                 data-title="ยังมีโอกาสสร้างความมั่งคั่งได้อยู่ไหม ในยุคแบบนี้ ? | Topp Table EP.2"
+                 data-channel="ToppJirayut"
+                 data-url="https://youtu.be/KSbXyRZQbUY?si=JmXRFYMK57xAI_jE"
+                 data-description="Topp Table EP.2 Podcast ใน ep. นี้เป็นการรวมกันของนักธุรกิจที่มีชื่อเสียงของไทยทั้ง 5 ท่าน 1.คุณดิว 2. CK 3. คุณท็อป 4. คุณพอล 5. คุณหมู ซึ่งใน Ep.นี้ทั้ง 5 ท่านได้ให้ข้อคิดในการลงทุน วิธีการ ความคิดของนักธุรกิจ และแรงบันดาลใจให้กับผม">
+                <div class="card-thumb">
+                    <img src="https://img.youtube.com/vi/KSbXyRZQbUY/maxresdefault.jpg" alt="Thumbnail">
+                    <span class="duration-tag">1:12:40</span>
+                </div> 
+                <div class="card-content">
+                    <div class="card-meta">
+                        <span class="card-category">💼 ธุรกิจ & การเงิน</span>
+                    </div>
+                    <h3 class="card-title">ยังมีโอกาสสร้างความมั่งคั่งได้อยู่ไหม ในยุคแบบนี้ ? | Topp Table EP.2</h3>
+                    <div class="card-channel">ToppJirayut</div>
+                    <div class="card-footer">
+                        <div class="btn-card-listen">🔍 รายละเอียด / คำอธิบายคลิป</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 5 -->
+            <div class="card"
+                 data-category="ธุรกิจ & การเงิน"
+                 data-title="ตลาดเมล็ดกาแฟสุดแพง แต่โตแรงในไทย? | TOLD ME THE MONEY EP10"
+                 data-channel="Salmon Podcast"
+                 data-url="https://youtu.be/aoEMQdyzRgU?si=cKhAUd1Jp16MbuH0"
+                 data-description="TOLD ME THE MONEY EP10 ตลาดเมล็ดกาแฟสุดแพง Podcast อธิบายเกี่ยวกับแนวโน้มตลาดกาแฟในปัจจุบันที่เริ่มเพิ่มสูงขึ้น เล่าถึง Specialty Coffee กาแฟชนิดพิเศษที่มีความพิถีพิถันทุกขั้นตอนตั้งแต่การปลูก เก็บเกี่ยว การแปรรูป การคั่ว จนถึงการชง ส่วนตัวผมเป็นคนที่ชอบดื่มกาแฟเป็นประจำเนื่องจากจะต้องใช้ Activity เป็นประจำ กาแฟมีคาเฟอีนที่ช่วยเพิ่มโฟกัสในการทำงาน เผาพลาญแคลอรี่ ในอนาคตผมจึงอยากทำธุรกิจเกี่ยวกับ ธุรกิจเพาะเมล็ดและทำต้นกล้ากาแฟ ">
+                <div class="card-thumb">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQtIAj-r5uKjxrEKdX3rrmUljU3v99URF-3N9TW6ogfHNrHjNU4gKg0r7ZV&s=10" alt="Thumbnail">
+                    <span class="duration-tag">25:00</span>
+                </div>
+                <div class="card-content">
+                    <div class="card-meta">
+                        <span class="card-category">💼 ธุรกิจ & การเงิน </span>
+                    </div>
+                    <h3 class="card-title">ตลาดเมล็ดกาแฟสุดแพง แต่โตแรงในไทย? | TOLD ME THE MONEY EP10</h3>
+                    <div class="card-channel">Salmon Podcast</div>
+                    <div class="card-footer">
+                        <div class="btn-card-listen">🔍 รายละเอียด / คำอธิบายคลิป</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 6 -->
+            <div class="card"
+                 data-category="พัฒนาตัวเอง"
+                 data-title="อาจารย์เบียร์ คนตื่นธรรม ตายเลยตอนนี้ดับทุกข์ได้? แน่ใจนะว่าจบ ตกนรกรับไหวไหม | WOODY FM"
+                 data-channel="WOODY"
+                 data-url="https://youtu.be/JhsMq8cy8lE?si=PO_dDqT2Wfnm1PCz"
+                 data-description="WOODY FM อาจารย์เบียร์ คนตื่นธรรม ตายเลยตอนนี้ดับทุกข์ได้? แน่ใจนะว่าจบ ตกนรกรับไหวไหม Podcast นี้เกี่ยวกับการพัฒนาตัวเองทางด้านความคิดโดยมี อาจารย์เบียร์ คนตื่นธรรม มาอธิบายเกี่ยวกับหลักคำสอนของพระพุธเจ้าที่สามารถนำมาปรับใช้ในชีวิตจริงได้ ส่วนตัวผมหลังจากได้รับชมคลิบนี้จนจบได้รับข้อคิดอะไรหลายๆอย่างมากขึ้น การให้อภัยบางสิ่งบางอย่าง การไม่ยึดติด และการปล่อยใจให้สงบ">
+                <div class="card-thumb">
+                    <img src="https://i.ytimg.com/vi/JhsMq8cy8lE/maxresdefault.jpg" alt="Thumbnail">
+                    <span class="duration-tag">45:10</span>
+                </div>
+                <div class="card-content">
+                    <div class="card-meta">
+                        <span class="card-category">🧠 พัฒนาตัวเอง </span>
+                    </div>
+                    <h3 class="card-title">อาจารย์เบียร์ คนตื่นธรรม ตายเลยตอนนี้ดับทุกข์ได้? แน่ใจนะว่าจบ ตกนรกรับไหวไหม | WOODY FM</h3>
+                    <div class="card-channel">WOODY
+
+                    </div>
+                    <div class="card-footer">
+                        <div class="btn-card-listen">🔍 รายละเอียด / คำอธิบายคลิป</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 7 (คลิปใหม่ 1) -->
+            <div class="card"
+                 data-category="พัฒนาตัวเอง"
+                 data-title="ทุกก้าวที่เดิน คือการเติบโต | #อย่าหาว่าน้าสอน"
+                 data-channel="NANAKE555"
+                 data-url="https://youtu.be/Z9zrvyBJ-ZU?si=4i98zXYBPdNr6W5t"
+                 data-description=" # อย่าหาว่าน้าสอนทุกก้าวที่เดิน คือการเติบโต Podcast นี้เกี่ยวกับการพัฒนาตัวเอง การตั้งเป้าหมาย วินัยแก่ตัวเอง บรรยายโดย เกตุเสพย์สวัสดิ์ ปาลกะวงศ์ ณ อยุธยา หรือ น้าเน้ก Podcast นี้ช่วยให้ผมมีแรงบันดาลใจให้ผมตั้งเป้าหมายแก่ตัวเองให้สูง การมีแพชชั่นในการทำเป้าหมายของตัวเอง">
+                <div class="card-thumb">
+                    <img src="https://i.ytimg.com/vi/Z9zrvyBJ-ZU/maxresdefault.jpg" alt="Thumbnail">
+                    <span class="duration-tag">38:15</span>
+                </div>
+                <div class="card-content">
+                    <div class="card-meta">
+                        <span class="card-category">🧠 พัฒนาตัวเอง</span>
+                    </div>
+                    <h3 class="card-title">ทุกก้าวที่เดิน คือการเติบโต | #อย่าหาว่าน้าสอน</h3>
+                    <div class="card-channel">NANAKE555</div>
+                    <div class="card-footer">
+                        <div class="btn-card-listen">🔍 รายละเอียด / คำอธิบายคลิป</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 8 (คลิปใหม่ 2) -->
+            <div class="card"
+                 data-category="ธุรกิจ & การเงิน"
+                 data-title="3 Hour Chat with CK Cheong: Favorite Stocks, BTC, Why Not Buy the S&P 500, and Life Philosophy"
+                 data-channel="Shok Shogun - โช๊ค โชกุล and CK Cheong"
+                 data-url="https://youtu.be/UMxAyoJfDL8?si=m5XSj1LgK6hXgFUJ"
+                 data-description="3 Hour Chat with CK Cheong: Favorite Stocks, BTC, Why Not Buy the S&P 500, and Life Philosophy Podcast นี้ได้รวบรวมความรู้ทางด้านการลงทุน ความรู้เรื่องหุ้น แนวโน้มการลงทุนในอนาคตที่บรรยาย โดยคุณ Ck และ คุณ Shok เป็นเวลากว่า 3 ชั่วโมง Podcast นี้หาได้ยากมากในไทย ทำให้คนไทยได้มีความรู้ทางด้านการลงทุน เข้าใจได้ง่าย ผมคิดว่า Podcast นี้อาจดีที่สุดในปีนี้ในด้านการเงินการลงทุน ">
+                <div class="card-thumb">
+                    <img src="https://i.ytimg.com/vi/UMxAyoJfDL8/hqdefault.jpg?v=6a8d47aa">
+                    <span class="duration-tag">42:30</span>
+                </div>
+                <div class="card-content">
+                    <div class="card-meta">
+                        <span class="card-category">💼 ธุรกิจ & การเงิน</span>
+                    </div>
+                    <h3 class="card-title">3 Hour Chat with CK Cheong: Favorite Stocks, BTC, Why Not Buy the S&P 500, and Life Philosophy</h3>
+                    <div class="card-channel">Shok Shogun - โช๊ค โชกุล and CK Cheong</div>
+                    <div class="card-footer">
+                        <div class="btn-card-listen">🔍 รายละเอียด / คำอธิบายคลิป</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 9 (คลิปใหม่ 3) -->
+            <div class="card"
+                 data-category="พัฒนาตัวเอง"
+                 data-title="ยังทันมั้ย? ฟิตร่างทองวัย 40+ | โค้ชเบสท์ @bestfitts | ใต้โต๊ะ Podcast : MIDLIFE United [EP.5]"
+                 data-channel="ATIME Do Dee"
+                 data-url="https://youtu.be/c3mDiFeMchE?si=fO-aNu-i2w3OC02o"
+                 data-description="ใต้โต๊ะ Podcast : MIDLIFE United [EP.5]ยังทันมั้ย? ฟิตร่างทองวัย 40+ | โค้ชเบสท์ @bestfitts Podcast นีัเกี่ยวกับการาพัฒนาตัวเองทางด้านร่างกาย อธิบายถึงความสำคัญทางด้านสุภาพ อายุที่มากขึ้นทำให้ร่างกายอ่อนแอลง โรคร้ายที่อาจเกิดขึ้นแก่ร่างกายตัวเอง ดังนั้นPodcast นี้ทำให้ผมคิดว่าการออกกำลังกาย ดูแลสุขภาพนั้นสำคัญแค่ไหน และหากอายุมากขึ้นเราจะทำอย่างไรให้เรายังสุขภาพดี ร่างกายแข็งแรง เพื่อให้อยู๋ใช้ชีวิตได้นานมากขึ้น">
+                <div class="card-thumb">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQY1GJG_f5pm0FHimhM3rNUCxNhc6_MxX-oT2OzsvY8ruVuCtq0gN7dYEE&s=10">
+                    <span class="duration-tag">31:10</span>
+                </div>
+                <div class="card-content">
+                    <div class="card-meta">
+                        <span class="card-category">🧠 พัฒนาตัวเอง</span>
+                    </div>
+                    <h3 class="card-title">ยังทันมั้ย? ฟิตร่างทองวัย 40+ | โค้ชเบสท์ @bestfitts | ใต้โต๊ะ Podcast : MIDLIFE United [EP.5]</h3>
+                    <div class="card-channel">ATIME Do Dee</div>
+                    <div class="card-footer">
+                        <div class="btn-card-listen">🔍 รายละเอียด / คำอธิบายคลิป</div>
+                    </div>
+                </div>
+            </div>
+
+        </div> <!-- /podcast-grid -->
+    </div> <!-- /container -->
+
+    <!-- Modal Popup Section -->
+    <div class="modal-overlay" id="podcastModal">
+        <div class="modal-content">
+            <button class="close-btn" id="closeModal">&times;</button>
+            <h2 class="modal-title" id="modalTitle">ชื่อพอดแคสต์</h2>
+            <div class="modal-channel" id="modalChannel">ชื่อช่อง</div>
+            <div class="modal-description-box" id="modalDescription">
+                คำอธิบาย/เนื้อหาสรุป...
+            </div>
+            <a href="#" target="_blank" class="btn-modal-youtube" id="modalYoutubeBtn">
+                ▶️ ไปที่วิดีโอบน YouTube
+            </a>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-content">
+            <div>&copy; 2026 DeepCast. All rights reserved.</div>
+            <p class="footer-disclaimer">
+                เว็บไซต์นี้จัดทำขึ้นเพื่อการคัดสรรและแนะนำพอดแคสต์เพื่อประโยชน์ในการเรียนรู้เท่านั้น ลิขสิทธิ์เนื้อหาและวิดีโอทั้งหมดเป็นของเจ้าของช่อง YouTube แต่เพียงผู้เดียว
+            </p>
+        </div>
+    </footer>
+
+    <!-- JavaScript Component -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const cards = document.querySelectorAll('.card');
+            const modal = document.getElementById('podcastModal');
+            const closeModalBtn = document.getElementById('closeModal');
+            
+            const modalTitle = document.getElementById('modalTitle');
+            const modalChannel = document.getElementById('modalChannel');
+            const modalDescription = document.getElementById('modalDescription');
+            const modalYoutubeBtn = document.getElementById('modalYoutubeBtn');
+
+            const filterBtns = document.querySelectorAll('.tab-btn');
+            const searchInput = document.getElementById('searchInput');
+
+            // 1. ระบบ Modal Popup
+            cards.forEach(card => {
+                card.addEventListener('click', () => {
+                    const title = card.getAttribute('data-title');
+                    const channel = card.getAttribute('data-channel');
+                    const url = card.getAttribute('data-url');
+                    const description = card.getAttribute('data-description');
+
+                    modalTitle.textContent = title || 'ไม่มีชื่อหัวข้อ';
+                    modalChannel.textContent = channel ? `โดย ${channel}` : '';
+                    modalDescription.textContent = description || 'ไม่มีคำอธิบายเพิ่มเติม';
+                    modalYoutubeBtn.href = url || '#';
+
+                    modal.classList.add('active');
+                    document.body.style.overflow = 'hidden';
+                });
+            });
+
+            const closeModal = () => {
+                modal.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            };
+
+            closeModalBtn.addEventListener('click', closeModal);
+
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) closeModal();
+            });
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && modal.classList.contains('active')) closeModal();
+            });
+
+            // 2. ระบบ Filter หมวดหมู่ & Search ค้นหา
+            let currentCategory = 'all';
+
+            const filterPodcasts = () => {
+                const searchTerm = searchInput.value.toLowerCase().trim();
+
+                cards.forEach(card => {
+                    const category = card.getAttribute('data-category');
+                    const title = card.getAttribute('data-title').toLowerCase();
+                    const channel = card.getAttribute('data-channel').toLowerCase();
+                    const description = (card.getAttribute('data-description') || '').toLowerCase();
+
+                    const matchesCategory = (currentCategory === 'all' || category === currentCategory);
+                    const matchesSearch = title.includes(searchTerm) || channel.includes(searchTerm) || description.includes(searchTerm);
+
+                    if (matchesCategory && matchesSearch) {
+                        card.style.display = 'flex';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            };
+
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    filterBtns.forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    currentCategory = btn.getAttribute('data-category');
+                    filterPodcasts();
+                });
+            });
+
+            searchInput.addEventListener('input', filterPodcasts);
+        });
+    </script>
+</body>
+</html>
